@@ -35,6 +35,10 @@ on:
         description: Upper limit for parallel runners
         type: number
         default: 20
+      rvc:
+        description: "RVC conversion: auto, on or off (off = keep the cloned reference voice)"
+        type: string
+        default: auto
       voice-ref-repo:
         description: owner/repo of the private voice reference repo
         type: string
@@ -95,6 +99,8 @@ jobs:
     needs: split
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      VOICE_RVC: ${{ inputs.rvc }}
     strategy:
       fail-fast: false
       matrix:
