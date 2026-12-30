@@ -16,6 +16,9 @@ on:
       parts:
         description: Parallel runners (0 = auto, one per sentence)
         default: "0"
+      rvc:
+        description: "RVC conversion: auto, on or off"
+        default: auto
 
 permissions:
   contents: read
@@ -27,6 +30,7 @@ jobs:
       text: ${{ inputs.text }}
       language: ${{ inputs.language }}
       style: ${{ inputs.style }}
+      rvc: ${{ inputs.rvc }}
       parts: ${{ fromJSON(inputs.parts) }}
       voice-ref-repo: ${{ vars.VOICE_REF_REPO }}
       artifact-name: voice-${{ inputs.language }}-${{ github.run_id }}
